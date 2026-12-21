@@ -1,10 +1,12 @@
 # Reproduction notes
+
 ## Paper A: V2PlantNet
+
 Source: Scientific Reports 2025, DOI 10.1038/s41598-025-27393-z
 Dataset: PlantVillage (Kaggle)
 | Setting | Paper says | Where (page/table) |
 | --- | --- | --- |
-| PlantVillage folder (color / grayscale / segmented) | Not stated | — |
+| PlantVillage folder (color / grayscale / segmented) | Not stated; local mirror: `color` folder, 38 classes (39 dirs minus `color`), 54,303 images (paper claims 5,431 images across 38 classes) | p. 8 (Data preparation); local mirror |
 | Input image size | 224 × 224 RGB (`(None, 224, 224, 3)`) | p. 6, Table 2; p. 7, Fig. 2 |
 | Batch size | 40 (note: Algorithm 1 says 32) | p. 8, Algorithm 1; p. 10, Table 3 |
 | Optimizer | Adamax (note: text on p. 9–10 also mentions Adam) | p. 10, Table 3 (prose p. 9–10) |
@@ -56,7 +58,7 @@ Dataset: PlantDoc (Kaggle mirror)
 | Epochs | 30 | p. 10, Fig. 2; p. 15, Table 4 |
 | Augmentations | Albumentations (p=0.5 each): horizontal/vertical flip, ±30° rotation, random affine (rotation, shifting, scaling), brightness/contrast adjustments; balanced up to 238 images/class | p. 13–14, Section 5.1 & Table 3 |
 | Order of split vs. augmentation | Not stated (text describes 80:10:10 split and balancing up to 238 images/class without specifying whether augmentation happened before or after splitting) | p. 13–14, Section 5.1 & Table 3 |
-| Split | Stratified 80:10:10 | p. 13, Section 5.1 |
+| Split | Stratified 80:10:10 (paper: 28 classes, 2,569 images). Local mirror: 27 classes, 2,552 images (2,316 train + 236 test), shipped with its own train/test split; smallest class has 54 images (~5 test images in 80:10:10) | p. 13, Section 5.1; local mirror |
 | MobileNetV2 with augmentation | 89.86% (single run, Tables 6 & 11); 83.81% ± 0.72% (3-run mean, Table 9) | p. 16, 24, 31, Tables 6, 9, 11 |
 | MobileNetV3Small with augmentation | 89.29% (single run, Tables 6 & 11); 89.23% ± 0.50% (3-run mean, Table 9) | p. 16, 24, 31, Tables 6, 9, 11 |
 
@@ -71,6 +73,8 @@ Dataset: PlantDoc (Kaggle mirror)
 - **Frozen layers (Paper B):** Not stated precisely in the paper. Document exactly what is frozen when coding (e.g., "freeze all of `features` except the last block").
 - **Paper B target & seeding:** Treat MobileNetV2's target as a range (83.81% 3-run mean vs. 89.86% single run) and run 3 seeds on PlantDoc to match the paper's 3-run protocol.
 - **Paper A verification check:** After building the model, run `sum(p.numel() for p in model.parameters())` and verify that the parameter count lands near **383k–389k** to confirm my reading of Table 2's `Repeat` column.
+- **PlantVillage counts (Paper A):** Verified `color` folder with 38 classes and 54,303 images (39 directories minus the `color` folder itself).
+- **PlantDoc split & counts (Paper B):** Local mirror ships with 2,316 train + 236 test = 2,552 images across 27 classes (smallest class: 54 images, so a stratified 80:10:10 split is viable with ~5 test images in the smallest class).
 
 ## Inconsistencies found in the papers
 - Paper A (V2PlantNet) parameter count conflicts: 389,286 in Abstract/Table 8 vs. 383,375 in Table 6/prose (p. 1, 11, 15, 17).
@@ -83,3 +87,6 @@ Dataset: PlantDoc (Kaggle mirror)
 - Paper B (Duhan et al.) MobileNetV2 PlantDoc augmented accuracy conflicts: 0.8986 (89.86%) in Table 6/Table 11 standard vs. 0.9000 (90.00%) quantized in Table 11/p. 25, and Table 9 reports 0.8381 ± 0.0072 (83.81%) over 3 runs (p. 16, 24–25, 31).
 - Paper B (Duhan et al.) model-count wording: p. 23 says "six lightweight CNN models" while listing five models (p. 23).
 - Paper B (Duhan et al.) parameter counts change across tables: MobileNetV2 is 2,234,120 (Table 10), 2,259,740 (Table 11), and 2,227,715 (Table 12); MobileNetV3Small is 1,526,056 (Table 10), 1,546,556 (Table 11), and 1,520,931 (Table 12); ShuffleNetV2x0_5 is 349,992 (Table 10), 370,492 (Table 11), and 344,867 (Table 12) (p. 29, 31, 33).
+- Paper A (V2PlantNet) PlantVillage image count discrepancy: p. 8 reports 5,431 images (38 classes) vs. 54,303 images in the local `color` mirror (likely typo for a ~54k count).
+- Paper B (Duhan et al.) PlantDoc class/image count discrepancy: paper reports 28 classes and 2,569 images vs. 27 classes and 2,552 images (2,316 train + 236 test) in the local mirror.
+
