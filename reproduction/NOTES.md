@@ -90,3 +90,7 @@ Dataset: PlantDoc (Kaggle mirror)
 - Paper A (V2PlantNet) PlantVillage image count discrepancy: p. 8 reports 5,431 images (38 classes) vs. 54,303 images in the local `color` mirror (likely typo for a ~54k count).
 - Paper B (Duhan et al.) PlantDoc class/image count discrepancy: paper reports 28 classes and 2,569 images vs. 27 classes and 2,552 images (2,316 train + 236 test) in the local mirror.
 
+
+## Dataset counts (my downloads)
+- PlantDoc (Kaggle mirror): 27 classes, 2,552 images (paper: 28 classes, 2,569). Split 80:10:10 stratified, seed 42: 2,041 / 255 / 256.
+- PlantVillage color: 38 classes, 54,305 images (paper text: "5,431", likely a typo). Split 70:15:15 stratified, seed 42: 38,013 / 8,146 / 8,146.
