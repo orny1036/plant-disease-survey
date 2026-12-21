@@ -1,9 +1,7 @@
 # Reproduction notes
-
 ## Paper A: V2PlantNet
 Source: Scientific Reports 2025, DOI 10.1038/s41598-025-27393-z
 Dataset: PlantVillage (Kaggle)
-
 | Setting | Paper says | Where (page/table) |
 | --- | --- | --- |
 | PlantVillage folder (color / grayscale / segmented) | Not stated | — |
