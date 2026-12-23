@@ -94,3 +94,8 @@ Dataset: PlantDoc (Kaggle mirror)
 ## Dataset counts (my downloads)
 - PlantDoc (Kaggle mirror): 27 classes, 2,552 images (paper: 28 classes, 2,569). Split 80:10:10 stratified, seed 42: 2,041 / 255 / 256.
 - PlantVillage color: 38 classes, 54,305 images (paper text: "5,431", likely a typo). Split 70:15:15 stratified, seed 42: 38,013 / 8,146 / 8,146.
+## Model A: architecture check
+- Built with 3 / 7 / 3 blocks (64 / 128 / 256 filters), following the text.
+- Stride 2 is on the 1x1 conv, following Table 2's output shapes.
+- Table 2's "Repeat" column is unclear and differs from the text.
+- Parameters: 382,246 trainable + 7,040 BN = 389,286, same as the paper.
