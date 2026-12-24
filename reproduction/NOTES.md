@@ -99,3 +99,19 @@ Dataset: PlantDoc (Kaggle mirror)
 - Stride 2 is on the 1x1 conv, following Table 2's output shapes.
 - Table 2's "Repeat" column is unclear and differs from the text.
 - Parameters: 382,246 trainable + 7,040 BN = 389,286, same as the paper.
+## Model A: results
+| | Test accuracy |
+|---|---|
+| Paper (abstract) | 98% |
+| Mine | 96.56% (loss 0.1268) |
+
+Stopped early at epoch 35, best epoch 32. Training resumed once after a disconnect at epoch 12.
+
+Likely reasons for the gap (not tested):
+- Augmentation values are not given in the paper, so I chose them.
+- The data split is probably different.
+- The paper used TensorFlow/Keras; I used PyTorch.
+
+My choices: ReLU on the dense layer; LR schedule and early stopping watch validation loss.
+
+Paper inconsistency: test accuracy is 98% in the abstract but 99% elsewhere.
