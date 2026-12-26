@@ -1,0 +1,1 @@
+PlantDoc (2552 images): accuracy 0.0976, mean per-class 0.0864

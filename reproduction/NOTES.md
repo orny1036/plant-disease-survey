@@ -115,3 +115,14 @@ Likely reasons for the gap (not tested):
 My choices: ReLU on the dense layer; LR schedule and early stopping watch validation loss.
 
 Paper inconsistency: test accuracy is 98% in the abstract but 99% elsewhere.
+## Cross-dataset test: model A on PlantDoc
+| Test set | Accuracy |
+|---|---|
+| PlantVillage test | 96.56% |
+| PlantDoc, 2,552 images, 27 classes | 9.76% (mean per-class 8.64%) |
+
+Sanity check: 97.4% on 500 PlantVillage test images with the same code.
+Model still predicts among all 38 classes.
+My name matching: plain "leaf" = healthy; "Corn leaf blight" = Northern Leaf Blight.
+
+Likely reasons (not tested): field photos have cluttered backgrounds, varied lighting, and several leaves per image.
