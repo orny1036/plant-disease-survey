@@ -126,3 +126,10 @@ Model still predicts among all 38 classes.
 My name matching: plain "leaf" = healthy; "Corn leaf blight" = Northern Leaf Blight.
 
 Likely reasons (not tested): field photos have cluttered backgrounds, varied lighting, and several leaves per image.
+## Leakage test (seed 0)
+| Model | All | Seen (543) | Unseen (100) | Correct split |
+|---|---|---|---|---|
+| MobileNetV2 | 93.16% | 98.53% | 64.00% | 66.80% |
+| MobileNetV3Small | 92.07% | 98.16% | 59.00% | 64.45% |
+
+Balanced the whole dataset, then split 80:10:10. This simulates one possible order; the paper does not state its order.

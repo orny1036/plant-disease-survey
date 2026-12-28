@@ -1,0 +1,2 @@
+mobilenet_v2: all 0.9316 | seen 0.9853 (543) | unseen 0.6400 (100)
+mobilenet_v3_small: all 0.9207 | seen 0.9816 (543) | unseen 0.5900 (100)
