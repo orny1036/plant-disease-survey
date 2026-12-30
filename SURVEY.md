@@ -1,21 +1,20 @@
 ## Taxonomy
 
-```mermaid
-flowchart LR
-  R["Plant Leaf Disease Detection (26)"]
-  R --> A["A. Classification (9)"]
-  A --> A1["CNN / lightweight: 1, 2, 3, 4, 5, 14"]
-  A --> A2["CNN + Transformer: 8, 9, 10"]
-  R --> B["B. Detection, YOLO (4): 15, 16, 17, 18"]
-  R --> C["C. Segmentation and severity (4): 6, 19, 20, 21"]
-  R --> D["D. Too little data (5)"]
-  D --> D1["Synthetic images: 22, 23, 24"]
-  D --> D2["Few-shot / federated: 25, 26"]
-  R --> E["E. Lab-to-field gap (3): 11, 12, 13"]
-  R --> F["F. Survey (1): 7"]
+```
+Plant Leaf Disease Detection (26)
+├── A. Classification (9)
+│   ├── CNN / lightweight: 1, 2, 3, 4, 5, 14
+│   └── CNN + Transformer: 8, 9, 10
+├── B. Detection, YOLO (4): 15, 16, 17, 18
+├── C. Segmentation and severity (4): 6, 19, 20, 21
+├── D. Too little data (5)
+│   ├── Synthetic images: 22, 23, 24
+│   └── Few-shot / federated: 25, 26
+├── E. Lab-to-field gap (3): 11, 12, 13
+└── F. Survey (1): 7
 ```
 
-"Numbers = # in our paper list"
+*Numbers = # in our paper list.*
 
 ## Datasets and metrics
 
