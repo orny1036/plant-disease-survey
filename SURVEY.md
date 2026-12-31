@@ -1,18 +1,28 @@
 ## Taxonomy
 
+```mermaid
+flowchart TD
+    A["Plant Leaf Disease Detection<br/>26 Papers"]
+
+    A --> B["A. Classification (9)"]
+    A --> C["B. Detection YOLO (4)"]
+    A --> D["C. Segmentation & Severity (4)"]
+    A --> E["D. Too Little Data (5)"]
+    A --> F["E. Lab-to-Field Gap (3)"]
+    A --> G["F. Survey (1)"]
+
+    B --> B1["CNN / Lightweight<br/>1, 2, 3, 4, 5, 14"]
+    B --> B2["CNN + Transformer<br/>8, 9, 10"]
+
+    E --> E1["Synthetic Images<br/>22, 23, 24"]
+    E --> E2["Few-Shot / Federated<br/>25, 26"]
+
+    C --> C1["Papers 15, 16, 17, 18"]
+    D --> D1["Papers 6, 19, 20, 21"]
+    F --> F1["Papers 11, 12, 13"]
+    G --> G1["Paper 7"]
 ```
-Plant Leaf Disease Detection (26)
-├── A. Classification (9)
-│   ├── CNN / lightweight: 1, 2, 3, 4, 5, 14
-│   └── CNN + Transformer: 8, 9, 10
-├── B. Detection, YOLO (4): 15, 16, 17, 18
-├── C. Segmentation and severity (4): 6, 19, 20, 21
-├── D. Too little data (5)
-│   ├── Synthetic images: 22, 23, 24
-│   └── Few-shot / federated: 25, 26
-├── E. Lab-to-field gap (3): 11, 12, 13
-└── F. Survey (1): 7
-```
+
 
 *Numbers = # in our paper list.*
 
